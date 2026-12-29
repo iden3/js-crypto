@@ -2,6 +2,12 @@
   "$schema": "https://biomejs.dev/schemas/2.4.16/schema.json",
   "extends": ["@iden3/biome-config/biome"],
   "files": {
-    "includes": ["**", "!dist", "!coverage", "!node_modules"]
+    "includes": [
+      "**",
+      "!dist",
+      "!coverage",
+      "!node_modules",
+      "!tests/bls12381/circuits_vectors.json"
+    ]
   }
 }

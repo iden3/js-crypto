@@ -1,6 +1,6 @@
 {
   "name": "@iden3/js-crypto",
-  "version": "1.3.3",
+  "version": "1.4.0",
   "description": "Crypto primitives for iden3",
   "source": "./src/index.ts",
   "exports": {
@@ -12,6 +12,15 @@
       "browser": "./dist/browser/esm/index.js",
       "umd": "./dist/browser/umd/index.js",
       "types": "./dist/types/index.d.ts"
+    },
+    "./bls12381": {
+      "node": {
+        "import": "./dist/node/esm/bls12381.js",
+        "require": "./dist/node/cjs/bls12381.cjs"
+      },
+      "browser": "./dist/browser/esm/bls12381.js",
+      "umd": "./dist/browser/umd/bls12381.js",
+      "types": "./dist/types/bls12381/index.d.ts"
     }
   },
   "type": "module",
@@ -45,16 +54,20 @@
   "devDependencies": {
     "@iden3/biome-config": "https://github.com/iden3/eslint-config#biome-config",
     "@types/node": "^25.9.2",
-    "@vitest/browser": "4.1.8",
-    "@vitest/browser-playwright": "4.1.8",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
     "esbuild": "0.28.0",
-    "playwright": "1.60.0",
+    "playwright": "1.66.0",
     "rimraf": "6.1.3",
     "ts-node": "^10.9.2",
     "typescript": "6.0.3",
-    "vitest": "4.1.8"
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "@noble/hashes": "2.2.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.12",
+    "glob": "15.0.5"
   }
 }
