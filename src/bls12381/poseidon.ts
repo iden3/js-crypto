@@ -1,6 +1,5 @@
 import { F1Field, utils } from '../ff';
 import { N_ROUNDS_P, type PoseidonConstants, poseidonPermutation } from '../poseidon/poseidon-core';
-import { hashBytesX, SPONGE_INPUTS, spongeHashX } from '../poseidon/sponge';
 import op from './poseidon-constants-opt.json';
 
 /** Modulus of the BLS12-381 scalar field. */
@@ -64,28 +63,6 @@ export class Poseidon {
       throw new Error('initState values not inside Finite Field');
     }
     return poseidonPermutation(F, constants, inputs, initState, nOuts);
-  }
-
-  /**
-   * Sponge hash of `msg` split into blocks of 31 bytes, 16 elements per
-   * permutation. Same construction as BN254 `Poseidon.hashBytes`. 31 bytes
-   * (< 2^248) always fit in the BLS12-381 field, so no reduction is needed.
-   *
-   * Empty input: like BN254, no hash is performed and `undefined` is returned
-   * (typed as bigint), for consistency across curves.
-   */
-  static hashBytes(msg: Uint8Array): bigint {
-    return Poseidon.hashBytesX(msg, SPONGE_INPUTS);
-  }
-
-  /** Like `hashBytes`, with a configurable frame size. Empty input returns `undefined`. */
-  static hashBytesX(msg: Uint8Array, frameSize: number): bigint {
-    return hashBytesX(Poseidon.hash, msg, frameSize);
-  }
-
-  /** Sponge hash of field elements with a configurable frame size (2..16). */
-  static spongeHashX(inputs: bigint[], frameSize: number): bigint {
-    return spongeHashX(Poseidon.hash, inputs, frameSize);
   }
 }
 

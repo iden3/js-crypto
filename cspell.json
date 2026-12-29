@@ -3,5 +3,5 @@
   "import": ["@iden3/biome-config/cspell"],
   "useGitignore": true,
   "ignorePaths": ["dist/**", "coverage/**", "node_modules/**", "package-lock.json"],
-  "words": ["bbjlp", "circomlib", "mdehoog", "tonelli", "zkcrypto"]
+  "words": ["bbjlp", "circomlib", "tonelli", "zkcrypto"]
 }

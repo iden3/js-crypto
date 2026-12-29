@@ -1,18 +1,22 @@
 # circuits_vectors.json
 
-Reference vectors generated from `iden3/circuits@feat/bls12381`, by running that
-repo's own host implementation (`test/host/{poseidon,babyjub,eddsa,jubjub}.js`,
-which are circomlibjs vendored and parameterized by curve). They are the
-contract this package must satisfy: the circuits repo tests its circom circuits
-against the same host code.
+Reference vectors for Poseidon, the Jubjub curve and EdDSA-Poseidon over the
+BLS12-381 scalar field. They are the contract this package must satisfy.
 
-Copied verbatim from `bls12381/testdata/circuits_vectors.json` of
-[go-iden3-crypto PR #83](https://github.com/iden3/go-iden3-crypto/pull/83), so
-the Go and TypeScript implementations are held to one and the same contract.
-That directory also holds `gen_vectors.js`, which regenerates the file from a
-checkout of the circuits branch:
+The algorithms are those of [circomlibjs](https://github.com/iden3/circomlibjs),
+parameterized for BLS12-381 rather than BN254. The circom side they have to
+agree with is the `circomlib_buses_bls12381` branch of
+[circomlib](https://github.com/iden3/circomlib/tree/circomlib_buses_bls12381)
+(commit `7bfbeba`): `poseidon.circom` with `poseidon_constants_bls12381.circom`,
+`eddsaposeidon.circom` and `babyjub.circom`.
 
-    cd /path/to/circuits && npm ci && node gen_vectors.js > circuits_vectors.json
+Poseidon here is the optimized construction, the one `poseidon.circom`
+implements with the C, S, M and P constant tables. The classic construction the
+same branch keeps as `poseidon_old.circom`, with
+`poseidon_constants_old_bls12381.circom`, is not implemented in this package.
+
+The file is vendored rather than generated at test time, so the vectors stay
+fixed while the code under them changes.
 
 Contents:
 - `q`                 BLS12-381 scalar field modulus
