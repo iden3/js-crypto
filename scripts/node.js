@@ -8,24 +8,31 @@ const external = [
   ...Object.keys(pkg.peerDependencies || {})
 ];
 
-const baseConfig = {
-  entryPoints: ['src/index.ts'],
-  bundle: true,
-  minify: false,
-  sourcemap: true,
-  platform: 'node',
-  target: 'es2022',
-  outfile: 'dist/node/esm/index.js',
-  format: 'esm',
-  external
-};
+const entries = [
+  { entry: 'src/index.ts', name: 'index' },
+  { entry: 'src/bls12381/index.ts', name: 'bls12381' }
+];
 
-build({
-  ...baseConfig
-}).catch(() => exit(1));
+for (const { entry, name } of entries) {
+  const baseConfig = {
+    entryPoints: [entry],
+    bundle: true,
+    minify: false,
+    sourcemap: true,
+    platform: 'node',
+    target: 'es2022',
+    outfile: `dist/node/esm/${name}.js`,
+    format: 'esm',
+    external
+  };
 
-build({
-  ...baseConfig,
-  format: 'cjs',
-  outfile: 'dist/node/cjs/index.cjs'
-}).catch(() => exit(1));
+  build({
+    ...baseConfig
+  }).catch(() => exit(1));
+
+  build({
+    ...baseConfig,
+    format: 'cjs',
+    outfile: `dist/node/cjs/${name}.cjs`
+  }).catch(() => exit(1));
+}
